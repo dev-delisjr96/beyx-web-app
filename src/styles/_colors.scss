@@ -264,6 +264,14 @@ $glass: (
   elevated: _alpha($_glass-tint, 0.34),
 );
 
+// Versioni OPACHE dei livelli glass (Figma: glass/readable-*): glass-tint
+// applicato sopra `raised`. Sono il backing delle card glass che contengono testo.
+$glass-readable: (
+  subtle: #101b2a,
+  default: #122133,
+  elevated: #14273c,
+);
+
 // -----------------------------------------------------------------------------
 // Borders — distinguere visual design da informazioni essenziali (1.4.11).
 // • subtle e decorative = divisori/card senza significato: <3:1 ammesso.
@@ -350,6 +358,29 @@ $focus-contrast: #060a10;
 // • Backdrop dietro le modali. Es: modale "Elimina deck?"
 // • Scrim di drawer e menu mobile. Es: menu hamburger aperto
 $overlay: _alpha(#02060c, 0.72);
+
+// -----------------------------------------------------------------------------
+// Brand — colori identitari BeyX (Figma: brand/*), identici in dark e light.
+// Sono usati da decorazioni, glow e illustrazioni; per CTA e link usare action/text.
+// -----------------------------------------------------------------------------
+$brand: (
+  // orange — #FF970C · arancio BeyX: flare, slash, glint
+  orange: #ff970c,
+  // orange-glow — #FFB026 · punto caldo dei flare arancio
+  orange-glow: #ffb026,
+  // ice — #E1F4FF · riflessi freddi, core dei flare ice
+  ice: #e1f4ff,
+  // cyan — #65C8FF · shine delle card, streak blu
+  cyan: #65c8ff,
+  // blue — #3A91D0 · blu BeyX dei flare ice
+  blue: #3a91d0,
+  // navy — #0A2037 · fondi brand scuri
+  navy: #0a2037,
+  // glow-orange — #FF970C · 28% · alone dei glow arancio
+  glow-orange: _alpha(#ff970c, 0.28),
+  // glow-blue — #3A91D0 · 22% · alone dei glow blu
+  glow-blue: _alpha(#3a91d0, 0.22),
+);
 
 // =============================================================================
 // LIGHT
@@ -469,6 +500,13 @@ $light-glass: (
   elevated: _alpha($_glass-tint-light, 0.82),
 );
 
+// Versioni opache (Figma: glass/readable-*): bianco applicato sopra `deep`.
+$light-glass-readable: (
+  subtle: #f3f6f9,
+  default: #f7f9fb,
+  elevated: #fbfcfd,
+);
+
 // -----------------------------------------------------------------------------
 // Borders Light
 // • subtle/decorative per card/separatori (non devono identificare controlli).
@@ -534,13 +572,23 @@ $light-overlay: _alpha(map.get($foundation, base), 0.4);
 
 // Ombre — non sono swatch in Figma ma sono richiamate dalle note ("shadow-light md").
 // In dark la profondità la danno i colori, in light servono le ombre.
+// Colori delle ombre (Figma: shadow/sm|md|lg nella collezione Light).
 $_shadow-tint: map.get($blue, 950);
 
-$light-shadow: (
-  sm: 0 1px 2px _alpha($_shadow-tint, 0.06),
-  md: 0 4px 16px _alpha($_shadow-tint, 0.08),
-  lg: 0 12px 40px _alpha($_shadow-tint, 0.12),
+$light-shadow-color: (
+  sm: _alpha($_shadow-tint, 0.06),
+  md: _alpha($_shadow-tint, 0.08),
+  lg: _alpha($_shadow-tint, 0.12),
 );
+
+$light-shadow: (
+  sm: 0 1px 2px map.get($light-shadow-color, sm),
+  md: 0 4px 16px map.get($light-shadow-color, md),
+  lg: 0 12px 40px map.get($light-shadow-color, lg),
+);
+
+// Brand: palette assoluta, identica alla dark.
+$light-brand: $brand;
 
 // =============================================================================
 // REGISTRO TEMI — tutte le mappe indicizzate per tema
@@ -552,6 +600,7 @@ $themes: (
     text: $text,
     status: $status,
     glass: $glass,
+    glass-readable: $glass-readable,
     border: $border,
     accent: $accent,
     accent-on: $accent-on,
@@ -559,6 +608,7 @@ $themes: (
     focus: $focus,
     focus-contrast: $focus-contrast,
     overlay: $overlay,
+    brand: $brand,
   ),
   light: (
     foundation: $light-foundation,
@@ -566,6 +616,8 @@ $themes: (
     text: $light-text,
     status: $light-status,
     glass: $light-glass,
+    glass-readable: $light-glass-readable,
+    glass-reflection: $light-glass-reflection,
     border: $light-border,
     accent: $light-accent,
     accent-on: $light-accent-on,
@@ -573,6 +625,8 @@ $themes: (
     focus: $light-focus,
     focus-contrast: $light-focus-contrast,
     overlay: $light-overlay,
+    shadow: $light-shadow-color,
+    brand: $light-brand,
   ),
 );
 
@@ -632,6 +686,14 @@ $themes: (
   @return theme-color(accent-on, $key);
 }
 
+@function glass-readable($key) {
+  @return theme-color(glass-readable, $key);
+}
+
+@function brand($key) {
+  @return theme-color(brand, $key);
+}
+
 // Scorciatoie light
 @function foundation-light($key) {
   @return theme-color(foundation, $key, $theme: light);
@@ -663,6 +725,14 @@ $themes: (
 
 @function accent-on-light($key) {
   @return theme-color(accent-on, $key, $theme: light);
+}
+
+@function glass-readable-light($key) {
+  @return theme-color(glass-readable, $key, $theme: light);
+}
+
+@function brand-light($key) {
+  @return theme-color(brand, $key, $theme: light);
 }
 
 @function shadow-light($key) {
@@ -701,6 +771,14 @@ $themes: (
     --glass-#{$name}: #{$value};
   }
 
+  @each $name, $value in map.get($t, glass-readable) {
+    --glass-readable-#{$name}: #{$value};
+  }
+
+  @if map.has-key($t, glass-reflection) {
+    --glass-reflection: #{map.get($t, glass-reflection)};
+  }
+
   @each $name, $value in map.get($t, border) {
     --border-#{$name}: #{$value};
   }
@@ -722,6 +800,16 @@ $themes: (
   --focus-ring: #{map.get($t, focus)};
   --focus-ring-contrast: #{map.get($t, focus-contrast)};
   --overlay-scrim: #{map.get($t, overlay)};
+
+  @if map.has-key($t, shadow) {
+    @each $name, $value in map.get($t, shadow) {
+      --shadow-#{$name}-color: #{$value};
+    }
+  }
+
+  @each $name, $value in map.get($t, brand) {
+    --brand-#{_ident($name)}: #{$value};
+  }
 }
 
 // Glass card: per default ha un backing OPACO con tinta vetro simulata,
@@ -730,11 +818,7 @@ $themes: (
 // `border(decorative)` non identifica un input e non necessita di 3:1.
 @mixin glass-card($level: default, $readable: true) {
   @if $readable {
-    background: color.mix(
-      map.get($foundation, glass-tint),
-      map.get($foundation, raised),
-      color.alpha(glass($level)) * 100%
-    );
+    background: glass-readable($level);
   } @else {
     background: glass($level);
     -webkit-backdrop-filter: blur(20px);
@@ -757,11 +841,7 @@ $themes: (
 // e conserva profondità tramite bordo + ombra, non tramite trasparenza.
 @mixin glass-card-light($level: default, $readable: true) {
   @if $readable {
-    background: color.mix(
-      map.get($light-foundation, surface),
-      map.get($light-foundation, deep),
-      color.alpha(glass-light($level)) * 100%
-    );
+    background: glass-readable-light($level);
   } @else {
     background: glass-light($level);
     -webkit-backdrop-filter: blur(20px) saturate(140%);
