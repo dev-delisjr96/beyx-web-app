@@ -1,0 +1,23 @@
+<svg width="336" height="18" viewBox="0 0 336 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_d_flare_ice)">
+<rect x="8" y="8" width="320" height="2" fill="url(#paint0_linear_flare_ice)"/>
+</g>
+<defs>
+<filter id="filter0_d_flare_ice" x="0" y="0" width="336" height="18" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="4"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.227451 0 0 0 0 0.568627 0 0 0 0 0.815686 0 0 0 0.22 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_flare_ice" x1="8" y1="9" x2="328" y2="9" gradientUnits="userSpaceOnUse">
+<stop stop-color="#3A91D0" stop-opacity="0"/>
+<stop offset="0.36" stop-color="#59B7FF"/>
+<stop offset="0.5" stop-color="#F0FAFF"/>
+<stop offset="0.66" stop-color="#5CB9FF"/>
+<stop offset="1" stop-color="#3A91D0" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

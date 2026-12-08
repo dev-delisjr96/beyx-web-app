@@ -1,0 +1,24 @@
+<svg width="60" height="48" viewBox="0 0 60 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M1 48V20C1 12.6667 4.66667 9 12 9H60" stroke-width="1.2" stroke="#70BAEE"/>
+<g filter="url(#filter0_d_corner_glint)">
+<path d="M16 9H40" stroke-width="2" stroke-linecap="round" stroke="url(#paint0_linear_corner_glint)"/>
+</g>
+<defs>
+<filter id="filter0_d_corner_glint" x="7" y="0" width="42" height="18" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset/>
+<feGaussianBlur stdDeviation="4"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 0.592157 0 0 0 0 0.0470588 0 0 0 0.28 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+</filter>
+<linearGradient id="paint0_linear_corner_glint" x1="16" y1="9.5" x2="40" y2="9.5" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FF970C" stop-opacity="0"/>
+<stop offset="0.35" stop-color="#FFB026"/>
+<stop offset="0.5" stop-color="#FFF0B0"/>
+<stop offset="0.65" stop-color="#FF980C"/>
+<stop offset="1" stop-color="#FF970C" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>
